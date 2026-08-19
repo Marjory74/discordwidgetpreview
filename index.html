@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preview Discord Widgets by 4rimst</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blurple:#8b95f7; --blurple-dark:#7782e8; --bg:#faf8ff; --card:#ffffff;
+  --dc-dark:#ffffff; --dc-darker:#f4f1fc; --dc-mid:#f8f6fe; --dc-light:#f4f1fc;
+  --text:#6b6880; --muted:#a5a1b8; --green:#6fd3a7; --yellow:#f7cf6b; --purple:#8b95f7;
+  --pink:#f9a8d4; --ink:#3f3d56;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans Thai',sans-serif;overflow-x:hidden}
+.eng{font-family:'Space Grotesk',sans-serif}
+
+/* ===== Background FX ===== */
+.bg-glow{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.bg-glow::before{content:'';position:absolute;width:620px;height:620px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,149,247,.20),transparent 65%);top:-180px;left:-140px;animation:float1 14s ease-in-out infinite}
+.bg-glow::after{content:'';position:absolute;width:540px;height:540px;border-radius:50%;
+  background:radial-gradient(circle,rgba(249,168,212,.22),transparent 65%);bottom:-140px;right:-110px;animation:float2 18s ease-in-out infinite}
+@keyframes float1{50%{transform:translate(60px,50px)}}
+@keyframes float2{50%{transform:translate(-50px,-60px)}}
+
+/* ===== Nav ===== */
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px 6%;position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);background:rgba(250,248,255,.75);border-bottom:1px solid rgba(139,149,247,.12)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem;color:var(--ink)}
+.logo .dot{width:36px;height:36px;border-radius:14px;background:linear-gradient(135deg,#a5b4fc,#f9a8d4);display:grid;place-items:center;font-size:17px;color:#fff}
+nav .links{display:flex;gap:26px;font-size:.9rem;color:#8a86a3}
+nav .links a{color:inherit;text-decoration:none;transition:.2s}
+nav .links a:hover{color:var(--blurple)}
+.btn-cta{background:var(--blurple);color:#fff;border:none;padding:10px 24px;border-radius:99px;font-family:inherit;
+  font-weight:600;cursor:pointer;font-size:.88rem;transition:.25s;box-shadow:0 6px 18px rgba(139,149,247,.35)}
+.btn-cta:hover{background:var(--blurple-dark);transform:translateY(-2px)}
+@media(max-width:720px){nav .links{display:none}}
+
+/* ===== Hero ===== */
+.hero{text-align:center;padding:80px 6% 56px;position:relative}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid rgba(139,149,247,.3);
+  padding:7px 18px;border-radius:99px;font-size:.8rem;color:#7c84e8;margin-bottom:24px;box-shadow:0 4px 14px rgba(139,149,247,.12)}
+.badge .pulse{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.4;transform:scale(.8)}}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3.2rem);font-weight:700;line-height:1.3;margin-bottom:16px;color:var(--ink)}
+.hero h1 span{background:linear-gradient(90deg,#8b95f7,#c9a3f5,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#8a86a3;max-width:540px;margin:0 auto 32px;line-height:1.85}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-ghost{background:#fff;color:#6b6880;border:1px solid rgba(139,149,247,.3);padding:10px 24px;border-radius:99px;
+  font-family:inherit;font-weight:500;cursor:pointer;font-size:.88rem;transition:.25s}
+.btn-ghost:hover{border-color:var(--blurple);color:var(--blurple);transform:translateY(-2px)}
+.stats{display:flex;gap:44px;justify-content:center;margin-top:50px;flex-wrap:wrap}
+.stat b{font-size:1.5rem;display:block;font-family:'Space Grotesk';color:var(--ink)}
+.stat span{font-size:.78rem;color:#a5a1b8}
+
+/* ===== Section ===== */
+section{padding:60px 6%}
+.sec-head{text-align:center;margin-bottom:46px}
+.sec-head .tag{font-size:.75rem;letter-spacing:3px;color:#a5b4fc;text-transform:uppercase;font-family:'Space Grotesk'}
+.sec-head h2{font-size:clamp(1.4rem,3vw,2.1rem);margin:10px 0 12px;font-weight:700;color:var(--ink)}
+.sec-head p{color:#8a86a3;max-width:520px;margin:0 auto;line-height:1.8;font-size:.92rem}
+.sec-head p b{color:#8b95f7}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:30px;max-width:1100px;margin:0 auto}
+.show{background:var(--card);border:1px solid rgba(139,149,247,.14);border-radius:26px;padding:28px;transition:.3s;position:relative;overflow:hidden;
+  box-shadow:0 6px 24px rgba(139,149,247,.10)}
+.show:hover{transform:translateY(-6px);border-color:rgba(139,149,247,.4);box-shadow:0 18px 40px rgba(139,149,247,.20)}
+.show .no{position:absolute;top:18px;right:22px;font-family:'Space Grotesk';font-size:.72rem;color:#c9c4de;letter-spacing:2px}
+.show h3{font-size:1rem;margin-bottom:4px;color:var(--ink)}
+.show .desc{font-size:.8rem;color:#a5a1b8;margin-bottom:20px;line-height:1.65}
+.widget-stage{display:flex;justify-content:center;padding:12px 0 6px}
+.pick-row{display:flex;justify-content:center;margin-top:22px;padding-top:18px;border-top:1px dashed rgba(139,149,247,.2)}
+.btn-pick{background:rgba(139,149,247,.12);border:1px solid rgba(139,149,247,.45);color:#7c84e8;padding:8px 24px;border-radius:99px;
+  font-family:inherit;font-size:.82rem;font-weight:600;cursor:pointer;transition:.25s}
+.btn-pick:hover{background:var(--blurple);color:#fff}
+.btn-pick.chosen{background:var(--green);border-color:var(--green);color:#fff}
+
+/* ============ WIDGET 1: Classic Invite Card ============ */
+.w1{width:280px;background:#fff;border-radius:20px;overflow:hidden;font-size:.85rem;box-shadow:0 10px 26px rgba(139,149,247,.18);border:1px solid rgba(139,149,247,.14)}
+.w1 .banner{height:78px;background:linear-gradient(120deg,#a5b4fc,#f9a8d4);position:relative}
+.w1 .avatar{width:56px;height:56px;border-radius:18px;background:#fff url('') center/cover;border:5px solid #fff;
+  position:absolute;bottom:-26px;left:18px;display:grid;place-items:center;font-size:24px;box-shadow:0 4px 12px rgba(139,149,247,.25)}
+.w1 .body{padding:36px 18px 16px}
+.w1 .name{font-weight:700;color:var(--ink);display:flex;align-items:center;gap:6px}
+.w1 .vrf{width:15px;height:15px;border-radius:50%;background:var(--green);display:inline-grid;place-items:center;font-size:9px;color:#fff}
+.w1 .members{display:flex;gap:16px;margin:10px 0 14px;color:var(--muted);font-size:.76rem}
+.w1 .members i{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px;font-style:normal}
+.w1 .join{width:100%;background:var(--blurple);color:#fff;border:none;padding:10px;border-radius:12px;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s}
+.w1 .join:hover{background:var(--blurple-dark)}
+
+/* ============ WIDGET 4: Minimal Bar ============ */
+.w4{width:290px;background:#fff;border:1px solid rgba(139,149,247,.16);border-radius:99px;padding:9px 10px 9px 14px;display:flex;align-items:center;gap:10px;
+  font-size:.8rem;box-shadow:0 8px 22px rgba(139,149,247,.15)}
+.w4 .disc{width:28px;height:28px;border-radius:50%;background:var(--blurple);display:grid;place-items:center;font-size:14px;flex-shrink:0}
+.w4 .info{flex:1;min-width:0}
+.w4 .info b{color:var(--ink);font-size:.76rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w4 .info small{color:var(--muted);font-size:.66rem}
+.w4 .go{background:var(--blurple);color:#fff;border:none;padding:7px 16px;border-radius:99px;font-size:.72rem;font-weight:600;cursor:pointer;font-family:inherit}
+.w4.pink .disc{background:var(--pink)}
+.w4.pink .go{background:var(--pink)}
+
+/* ============ WIDGET 5: Gradient Hero Card ============ */
+.w5{width:300px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 12px 30px rgba(139,149,247,.25)}
+.w5 .bgart{position:absolute;inset:0;background:linear-gradient(135deg,#c7d2fe,#a5b4fc 55%,#f9a8d4)}
+.w5 .bgart::after{content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.35),transparent 40%),radial-gradient(circle at 15% 85%,rgba(139,149,247,.2),transparent 50%)}
+.w5 .inner{position:relative;padding:28px 22px 20px;text-align:center}
+.w5 .big-av{width:66px;height:66px;border-radius:22px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.7);
+  display:grid;place-items:center;font-size:30px;margin:0 auto 12px;backdrop-filter:blur(6px);box-shadow:0 6px 16px rgba(139,149,247,.2)}
+.w5 h4{font-size:1rem;margin-bottom:5px;color:var(--ink)}
+.w5 p{font-size:.72rem;color:#5a5777;margin-bottom:16px;line-height:1.65}
+.w5 .pills{display:flex;gap:8px;justify-content:center;margin-bottom:16px;flex-wrap:wrap}
+.w5 .pill{background:rgba(255,255,255,.55);padding:5px 12px;border-radius:99px;font-size:.66rem;color:#5a5777}
+.w5 .pill i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;margin-right:5px}
+.w5 .join2{width:100%;background:#fff;color:var(--blurple);border:none;padding:10px;border-radius:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:.2s;box-shadow:0 4px 12px rgba(139,149,247,.2)}
+.w5 .join2:hover{transform:scale(1.02)}
+
+/* ============ WIDGET 6: Stats Board ============ */
+.w6{width:290px;background:#fff;border:1px solid rgba(139,149,247,.14);border-radius:22px;padding:18px;font-size:.8rem;box-shadow:0 10px 26px rgba(139,149,247,.18)}
+.w6 .ttl{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);margin-bottom:14px;font-size:.85rem}
+.w6 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.w6 .cell{background:#f8f6fe;border-radius:14px;padding:12px;text-align:center}
+.w6 .cell b{display:block;font-size:1.15rem;font-family:'Space Grotesk';color:var(--ink)}
+.w6 .cell span{font-size:.62rem;color:var(--muted)}
+.w6 .bar{height:6px;background:#f0edfb;border-radius:99px;margin-top:14px;overflow:hidden}
+.w6 .bar i{display:block;height:100%;width:72%;border-radius:99px;background:linear-gradient(90deg,#a5b4fc,#f9a8d4);transition:width .6s}
+.w6 .goal{display:flex;justify-content:space-between;font-size:.66rem;color:var(--muted);margin-top:7px}
+
+/* ===== Footer ===== */
+footer{border-top:1px solid rgba(139,149,247,.14);padding:34px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;color:#a5a1b8;font-size:.82rem}
+footer a{color:#8b95f7 !important}
+
+/* ===== Toast ===== */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--green);color:#fff;
+  padding:13px 26px;border-radius:14px;font-size:.88rem;font-weight:600;transition:.35s;z-index:99;box-shadow:0 10px 30px rgba(111,211,167,.4)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* Live widget iframe cute frame */
+.live-frame{background:#fff;padding:14px;border-radius:26px;border:1px solid rgba(139,149,247,.16);box-shadow:0 12px 30px rgba(139,149,247,.15)}
+</style>
+</head>
+<body>
+<div class="bg-glow"></div>
+
+<nav>
+  <div class="logo"><span class="dot">◈</span> Preview Discord Widgets <span style="color:#8b95f7">by 4rimst</span></div>
+  <div class="links">
+    <a href="#gallery">ตัวอย่าง Widget</a>
+    <a href="#live">Live Widget</a>
+  </div>
+  <button class="btn-cta" onclick="scrollToGallery()">เลือกแบบเลย</button>
+</nav>
+
+<header class="hero">
+  <div class="badge"><span class="pulse"></span> เปิดรับออเดอร์ — ส่งงานภายใน 48 ชม.</div>
+  <h1>Discord Widget สวยพร้อมใช้<br><span>เลือกดีไซน์ที่ใช่สำหรับเซิร์ฟเวอร์ของคุณ</span></h1>
+  <p>รวม 6 รูปแบบวิดเจ็ตยอดนิยมสำหรับฝังในเว็บไซต์ ดูตัวอย่างจริงได้ทันที กดเลือกแบบที่ชอบ แล้วทักมาสั่งทำได้เลย</p>
+  <div class="hero-btns">
+    <button class="btn-cta" onclick="scrollToGallery()">ดูตัวอย่างทั้งหมด ↓</button>
+    <button class="btn-ghost">สอบถามก่อนตัดสินใจ</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>6</b><span>รูปแบบให้เลือก</span></div>
+    <div class="stat"><b>120+</b><span>ลูกค้าที่ใช้งาน</span></div>
+    <div class="stat"><b>48 ชม.</b><span>ระยะเวลาส่งงาน</span></div>
+    <div class="stat"><b>100%</b><span>แก้ไขได้จนพอใจ</span></div>
+  </div>
+</header>
+
+<section id="gallery">
+  <div class="sec-head">
+    <div class="tag">Widget Gallery</div>
+    <h2>เลือกดีไซน์ที่ตรงใจคุณ</h2>
+    <p>ทุกแบบปรับสี โลโก้ ข้อความ และข้อมูลจริงของเซิร์ฟเวอร์คุณได้เต็มที่ กด “เลือกแบบนี้” แล้วแจ้งหมายเลขแบบมาได้เลย</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- 1 -->
+    <div class="show">
+      <span class="no">NO. 01</span>
+      <h3>Classic Invite Card</h3>
+      <p class="desc">การ์ดเชิญเข้าเซิร์ฟเวอร์สไตล์คลาสสิก เหมาะกับหน้าแรกของเว็บ</p>
+      <div class="widget-stage">
+        <div class="w1">
+          <div class="banner"><div class="avatar">🎮</div></div>
+          <div class="body">
+            <div class="name"><span class="server-name">discord.gg/DUyTrdf8g</span> <span class="vrf">✓</span></div>
+            <div class="members">
+              <span><i style="background:#6fd3a7"></i><span class="online-count">1,248</span> ออนไลน์</span>
+              <span><i style="background:#c9c4de"></i><span class="total-count">5,602</span> สมาชิก</span>
+            </div>
+            <button class="join">เข้าร่วมเซิร์ฟเวอร์</button>
+          </div>
+        </div>
+      </div>
+      <div class="pick-row"><button class="btn-pick" onclick="pick(this,1)">เลือกแบบนี้</button></div>
+    </div>
+
+    <!-- 4 -->
+    <div class="show">
+      <span class="no">NO. 02</span>
+      <h3>Minimal Bar (Lavender / Pink)</h3>
+      <p class="desc">แถบเล็กเรียบหรู วางติดมุมเว็บได้ทุกที่ มีให้เลือกทั้งโทนลาเวนเดอร์และชมพู</p>
+      <div class="widget-stage" style="flex-direction:column;gap:16px;align-items:center">
+        <div class="w4">
+          <div class="disc">🎧</div>
+          <div class="info"><b class="server-name">discord.gg/DUyTrdf8g</b><small><span class="online-count">1,248</span> ออนไลน์</small></div>
+          <button class="go">Join</button>
+        </div>
+        <div class="w4 pink">
+          <div class="disc">🎧</div>
+          <div class="info"><b class="server-name">discord.gg/DUyTrdf8g</b><small><span class="online-count">1,248</span> ออนไลน์</small></div>
+          <button class="go">Join</button>
+        </div>
+      </div>
+      <div class="pick-row"><button class="btn-pick" onclick="pick(this,2)">เลือกแบบนี้</button></div>
+    </div>
+
+    <!-- 5 -->
+    <div class="show">
+      <span class="no">NO. 03</span>
+      <h3>Gradient Hero Card</h3>
+      <p class="desc">การ์ดไล่สีสุดพรีเมียม เด่นสะดุดตา เหมาะกับหน้า Landing</p>
+      <div class="widget-stage">
+        <div class="w5">
+          <div class="bgart"></div>
+          <div class="inner">
+            <div class="big-av">🚀</div>
+            <h4 class="server-name">discord.gg/DUyTrdf8g</h4>
+            <p>คอมมูนิตี้เกมเมอร์ที่ใหญ่ที่สุด<br>กิจกรรมทุกสัปดาห์ ของรางวัลเพียบ</p>
+            <div class="pills"><span class="pill"><i></i><span class="online-count">1,248</span> ออนไลน์</span><span class="pill">🎮 เกมมิ่ง</span></div>
+            <button class="join2">เข้าร่วมเลย — ฟรี!</button>
+          </div>
+        </div>
+      </div>
+      <div class="pick-row"><button class="btn-pick" onclick="pick(this,3)">เลือกแบบนี้</button></div>
+    </div>
+
+    <!-- 6 -->
+    <div class="show">
+      <span class="no">NO. 04</span>
+      <h3>Community Stats Board</h3>
+      <p class="desc">บอร์ดสถิติเซิร์ฟเวอร์ โชว์ตัวเลขสมาชิกและเป้าหมาย</p>
+      <div class="widget-stage">
+        <div class="w6">
+          <div class="ttl">📊 สถิติเซิร์ฟเวอร์</div>
+          <div class="sgrid">
+            <div class="cell"><b class="total-count">—</b><span>สมาชิกทั้งหมด</span></div>
+            <div class="cell"><b class="online-count">—</b><span>ออนไลน์ตอนนี้</span></div>
+            <div class="cell"><b class="channel-count">—</b><span>ช่องทั้งหมด</span></div>
+            <div class="cell"><b class="shown-count">—</b><span>ออนไลน์ที่แสดง</span></div>
+          </div>
+          <div class="bar"><i id="goalbar" style="width:0%"></i></div>
+          <div class="goal"><span>อัตราส่วนออนไลน์ / สมาชิกทั้งหมด</span><span class="ratio-text">—</span></div>
+        </div>
+      </div>
+      <div class="pick-row"><button class="btn-pick" onclick="pick(this,4)">เลือกแบบนี้</button></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <div class="tag">Live Widget</div>
+    <h2>วิดเจ็ตสดจากเซิร์ฟเวอร์ของคุณ</h2>
+    <p>อันนี้คือ Discord Official Widget ที่ดึงข้อมูลจริงจากเซิร์ฟเวอร์ <b style="color:#8b95f7">discord.gg/DUyTrdf8g</b> — ถ้ายังไม่ขึ้น ให้เปิด Server Settings → Widget → เปิด "Enable Server Widget" ก่อนนะครับ</p>
+  </div>
+  <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:34px">
+    <div class="live-frame"><iframe src="https://discord.com/widget?id=1303664639732879380&theme=light" width="350" height="500" allowtransparency="true" frameborder="0" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" style="border-radius:16px"></iframe></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div>© 2026 WidgetCraft — รับทำ Discord Widget ครบวงจร</div>
+  <div>เซิร์ฟเวอร์ของเรา: <a href="https://discord.gg/DUyTrdf8g" target="_blank" style="color:#aab2ff;font-weight:700;text-decoration:none">discord.gg/DUyTrdf8g</a></div>
+</footer>
+
+<div id="toast">✓ เลือกแบบแล้ว! แจ้งหมายเลขแบบตอนทักสั่งทำได้เลย</div>
+
+<script>
+const INVITE='https://discord.gg/DUyTrdf8g';
+const GUILD_ID='1303664639732879380';
+
+// ดึงข้อมูลจริงจากเซิร์ฟเวอร์ (ต้องเปิด Enable Server Widget ใน Discord ก่อน)
+// proxy หลายตัวสำรองกันล้ม
+const PROXIES=[
+  u=>'https://api.allorigins.win/raw?url='+encodeURIComponent(u),
+  u=>'https://api.codetabs.com/v1/proxy?quest='+u,
+  u=>'https://corsproxy.io/?url='+encodeURIComponent(u)
+];
+function fetchJSON(url){
+  return (function go(i){
+    if(i>=PROXIES.length) return Promise.reject(new Error('all proxies failed'));
+    return fetch(PROXIES[i](url)).then(r=>r.ok?r.json():Promise.reject()).catch(()=>go(i+1));
+  })(0);
+}
+const STATUS_TH={online:'ออนไลน์',idle:'ไม่อยู่',dnd:'ห้ามรบกวน'};
+const STATUS_CLS={online:'st-on',idle:'st-idle',dnd:'st-dnd'};
+
+fetchJSON('https://discord.com/api/guilds/'+GUILD_ID+'/widget.json')
+  .then(d=>{
+    // 1) ชื่อเซิร์ฟเวอร์ + จำนวนออนไลน์จริง
+    if(d.name) document.querySelectorAll('.server-name').forEach(el=>el.textContent=d.name);
+    const online=d.presence_count||0;
+    document.querySelectorAll('.online-count').forEach(el=>el.textContent=online.toLocaleString());
+
+    // 2) ไอคอนเซิร์ฟเวอร์จริง (ถ้ามี)
+    if(d.icon){
+      const icon='https://cdn.discordapp.com/icons/'+GUILD_ID+'/'+d.icon+'.png?size=128';
+      const av=document.querySelector('.w1 .avatar');
+      if(av){av.style.backgroundImage=`url('${icon}')`;av.style.backgroundSize='cover';av.textContent='';}
+      const big=document.querySelector('.w5 .big-av');
+      if(big){big.style.background=`url('${icon}') center/cover`;big.textContent='';}
+      document.querySelectorAll('.w4 .disc').forEach(el=>{
+        el.style.background=`url('${icon}') center/cover`;el.textContent='';
+      });
+    }
+
+  })
+  .catch(()=>{/* ยังไม่เปิด widget — ใช้ข้อมูลตัวอย่างต่อไป */});
+
+// 5) จำนวนสมาชิกทั้งหมดโดยประมาณ (จาก invite API)
+fetchJSON('https://discord.com/api/invites/DUyTrdf8g?with_counts=true')
+  .then(d=>{
+    if(d.approximate_member_count){
+      window.__total=d.approximate_member_count;
+      document.querySelectorAll('.total-count').forEach(el=>el.textContent=window.__total.toLocaleString());
+      updateRatio();
+    }
+  })
+  .catch(()=>{});
+
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+document.querySelectorAll('.join,.join2,.go,.btn-cta').forEach(b=>{
+  if(!b.hasAttribute('onclick')){b.addEventListener('click',()=>window.open(INVITE,'_blank'))}
+});
+function scrollToGallery(){document.getElementById('gallery').scrollIntoView({behavior:'smooth'})}
+function pick(btn,n){
+  document.querySelectorAll('.btn-pick').forEach(b=>{b.classList.remove('chosen');b.textContent='เลือกแบบนี้'});
+  btn.classList.add('chosen');btn.textContent='✓ เลือกแบบ '+String(n).padStart(2,'0');
+  const t=document.getElementById('toast');t.classList.add('show');
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2500);
+}
+</script>
+</body>
+</html>
